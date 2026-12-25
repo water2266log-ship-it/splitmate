@@ -8,6 +8,7 @@ export default function App() {
   const [group, setGroup] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState(null);
 
   // Runs a request, showing any error. Returns true on success.
   async function run(task) {
@@ -34,6 +35,10 @@ export default function App() {
     await loadGroups();
   };
   const addExpense = async (values) => setGroup(await api(`/${group._id}/expenses`, 'POST', values));
+  const updateExpense = async (id, values) => {
+    setGroup(await api(`/${group._id}/expenses/${id}`, 'PUT', values));
+    setEditing(null);
+  };
   const open = (id) => run(async () => setGroup(await api(`/${id}`)));
   const remove = (id) => run(async () => setGroup(await api(`/${group._id}/expenses/${id}`, 'DELETE')));
 
@@ -72,8 +77,23 @@ export default function App() {
           <ul>
             {group.expenses.map((x) => (
               <li key={x._id}>
-                <span>{x.description}: {money(x.amount)}, paid by {x.paidBy}</span>
-                <button onClick={() => remove(x._id)} disabled={busy}>Delete</button>
+                {editing === x._id ? (
+                  <form onSubmit={(e) => submit(e, (values) => updateExpense(x._id, values))}>
+                    <input name="description" defaultValue={x.description} required maxLength="100" />
+                    <input name="amount" type="number" min="0.01" step="0.01" defaultValue={(x.amount / 100).toFixed(2)} required />
+                    <select name="paidBy" defaultValue={x.paidBy}>
+                      {group.members.map((m) => <option key={m}>{m}</option>)}
+                    </select>
+                    <button disabled={busy}>Save</button>
+                    <button type="button" onClick={() => setEditing(null)} disabled={busy}>Cancel</button>
+                  </form>
+                ) : (
+                  <>
+                    <span>{x.description}: {money(x.amount)}, paid by {x.paidBy}</span>
+                    <button onClick={() => setEditing(x._id)} disabled={busy}>Edit</button>
+                    <button onClick={() => remove(x._id)} disabled={busy}>Delete</button>
+                  </>
+                )}
               </li>
             ))}
           </ul>

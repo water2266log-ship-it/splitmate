@@ -44,6 +44,22 @@ router.post('/:id/expenses', wrap(async (req, res) => {
   res.status(201).json(view(group));
 }));
 
+router.put('/:id/expenses/:expenseId', wrap(async (req, res) => {
+  const group = await findGroup(req, res);
+  if (!group) return;
+  const item = group.expenses.id(req.params.expenseId);
+  if (!item) return res.status(404).json({ error: 'Expense not found' });
+  const { description, amount, paidBy } = req.body ?? {};
+  if (!group.members.includes(paidBy)) return res.status(400).json({ error: 'Payer must be a group member' });
+  const paisa = Math.round(Number(amount) * 100);
+  if (!Number.isSafeInteger(paisa) || paisa < 1) return res.status(400).json({ error: 'Amount must be a positive number' });
+  item.description = description;
+  item.amount = paisa;
+  item.paidBy = paidBy;
+  await group.save();
+  res.json(view(group));
+}));
+
 router.delete('/:id/expenses/:expenseId', wrap(async (req, res) => {
   const group = await findGroup(req, res);
   if (!group) return;
