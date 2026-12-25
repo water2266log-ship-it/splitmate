@@ -1,0 +1,9 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #eef3f1; color: #14302a; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+section { background: #fff; border: 1px solid #cbdad5; border-radius: 8px; padding: 16px; margin-top: 16px; }
+form { display: grid; gap: 8px; margin-top: 8px; }
+input, select, button { font: inherit; padding: 9px; border-radius: 6px; border: 1px solid #9db8b0; }
+button { background: #0f6b57; color: #fff; cursor: pointer; margin-right: 6px; }
+button:disabled { opacity: .6; }
+li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; }
+[role=alert] { color: #a11d1d; }
