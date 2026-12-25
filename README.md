@@ -64,3 +64,23 @@ I used Claude to generate the starting code and guide setup, and Code0 (with Git
 - Equal splits only
 - Group members cannot be changed
 - API routes have no automated tests
+
+## Problem and users
+
+Flatmates lose track of who paid for shared costs. Users create a group, record expenses and see who pays whom.
+
+## Manual testing
+
+- One-member group: rejected
+- Add, edit, delete: worked
+- Negative amount and empty description: rejected
+- Data stays after refresh
+- Server stopped: error shown
+
+## Bugs fixed
+
+- Edit and Delete buttons were misaligned. Code0 changed the CSS and I checked it in the browser.
+
+## Code0 task 4: Debugging
+
+I asked Code0 to fix the button alignment. I verified it in the browser. Outcome: the buttons line up.

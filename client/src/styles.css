@@ -6,4 +6,6 @@ input, select, button { font: inherit; padding: 9px; border-radius: 6px; border:
 button { background: #0f6b57; color: #fff; cursor: pointer; margin-right: 6px; }
 button:disabled { opacity: .6; }
 li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; }
+li > span { flex: 1; }
+li > button { flex: 0 0 auto; }
 [role=alert] { color: #a11d1d; }
